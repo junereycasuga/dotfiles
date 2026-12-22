@@ -1,3 +1,26 @@
+-- Returns the Rex server that owns the focused session (remote host or local).
+-- Use inside custom actions / function bindings: pass ctx.session_id and
+-- ctx.block_id explicitly, since rex.server() doesn't fill them in.
+local function session_server(ctx)
+  return ctx.server and rex.server(ctx.server) or rex
+end
+
+-- Example:
+-- rex.action{
+--   name = "scratch",
+--   title = "New Scratch Tab",
+--   run = function(ctx)
+--     local srv = session_server(ctx)
+--     local win, err = srv.session.new_window{
+--       session_id = ctx.session_id,
+--       layout = rex.layout.block{ flavor = "com.superlogical.terminal.shell" },
+--     }
+--     if err then error(err, 0) end
+--     return win
+--   end,
+-- }
+-- rex.bind("ctrl+space>s", "scratch")
+
 -- TABS --
 rex.bind("ctrl+space>c", "client.tab.new")
 rex.bind("ctrl+space>n", "client.tab.next")
